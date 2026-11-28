@@ -1,23 +1,27 @@
-local function DownloadFile(URL, FileName)
-	if fs.exists(FileName) then return end
+local function GetData(URL)
 	local response, err = http.get(URL)
 
 	if response then
 		local content = response.readAll()
 		response.close()
 
-		local file = fs.open(FileName, "w")
-		file.write(content)
-		file.close()
+		return content
 	else
 		error("Download failed: " .. tostring(err))
 	end
 end
 
+local function DownloadFile(URL, FileName)
+	if fs.exists(FileName) then return end
+	
+	local file = fs.open(FileName, "w")
+	file.write(GetData(URL))
+	file.close()
+end
+
 DownloadFile("https://raw.githubusercontent.com/9551-Dev/pixelbox_lite/refs/heads/master/pixelbox_lite.lua", "pixelbox_lite")
-DownloadFile("https://github.com/EnderReaper64/CCBadApple/raw/refs/heads/main/BadAppleVideo", "BadAppleVideo")
 local box = require("pixelbox_lite").new(term.current())
-local video = fs.open("BadAppleVideo", "r").readAll()
+local video = GetData("https://github.com/EnderReaper64/CCBadApple/raw/refs/heads/main/BadAppleVideo")
 
 local SizeX = box.width
 local SizeY = box.height
