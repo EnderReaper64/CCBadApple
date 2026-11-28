@@ -1,11 +1,3 @@
-DownloadFile("https://raw.githubusercontent.com/9551-Dev/pixelbox_lite/refs/heads/master/pixelbox_lite.lua", "pixelbox_lite")
-DownloadFile("https://github.com/EnderReaper64/CCBadApple/raw/refs/heads/main/BadAppleVideo", "BadAppleVideo")
-local box = require("pixelbox_lite").new(term.current())
-local video = fs.open("BadAppleVideo", "r").readAll()
-
-local SizeX = box.width
-local SizeY = box.height
-
 local function DownloadFile(URL, FileName)
 	if fs.exists(FileName) then return end
 	local response, err = http.get(URL)
@@ -21,6 +13,14 @@ local function DownloadFile(URL, FileName)
 		error("Download failed: " .. tostring(err))
 	end
 end
+
+DownloadFile("https://raw.githubusercontent.com/9551-Dev/pixelbox_lite/refs/heads/master/pixelbox_lite.lua", "pixelbox_lite")
+DownloadFile("https://github.com/EnderReaper64/CCBadApple/raw/refs/heads/main/BadAppleVideo", "BadAppleVideo")
+local box = require("pixelbox_lite").new(term.current())
+local video = fs.open("BadAppleVideo", "r").readAll()
+
+local SizeX = box.width
+local SizeY = box.height
 
 local function split(input, sep)
     sep = sep or "%s"
